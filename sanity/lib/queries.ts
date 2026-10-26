@@ -48,6 +48,10 @@ export const CASE_STUDY_BY_ID_QUERY = groq`*[_type == "caseStudy" && id.current 
   metrics
 }`
 
+export const ALL_CASE_STUDY_IDS_QUERY = groq`*[_type == "caseStudy"] {
+  "id": id.current
+}`
+
 export const ALL_SERVICES_QUERY = groq`*[_type == "service"] | order(number asc) {
   _id,
   number,
