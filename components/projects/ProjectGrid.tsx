@@ -237,6 +237,32 @@ const ProjectGrid = ({ initialProjects = [] }: ProjectGridProps) => {
                                             </span>
                                         )}
                                     </div>
+
+                                    {/* Public Links */}
+                                    <div className="mt-5 flex flex-wrap gap-3">
+                                        {project.live && (
+                                            <a
+                                                href={project.live}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-primary"
+                                            >
+                                                Live demo
+                                                <BsArrowUpRight className="h-3.5 w-3.5" />
+                                            </a>
+                                        )}
+                                        {project.github && (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/70 transition-colors hover:border-accent/30 hover:text-accent"
+                                            >
+                                                Source code
+                                                <BsGithub className="h-3.5 w-3.5" />
+                                            </a>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
