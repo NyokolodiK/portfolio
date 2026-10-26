@@ -71,14 +71,21 @@ const CaseStudyDetailClient = ({ study }: CaseStudyDetailClientProps) => {
 
                 {/* Metrics Bar */}
                 {study.metrics && (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-                        {study.metrics.map((metric: { value: string; label: string }, idx: number) => (
-                            <div key={idx} className="bg-[#232329] p-6 rounded-xl border border-white/10 text-center relative overflow-hidden group">
-                                <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-                                <p className="text-4xl font-bold text-accent mb-1 relative z-10">{metric.value}</p>
-                                <p className="text-xs text-white/40 uppercase tracking-widest relative z-10">{metric.label}</p>
-                            </div>
-                        ))}
+                    <div>
+                        <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 ${study.metricsNote ? "mb-4" : "mb-16"}`}>
+                            {study.metrics.map((metric: { value: string; label: string }, idx: number) => (
+                                <div key={idx} className="bg-[#232329] p-6 rounded-xl border border-white/10 text-center relative overflow-hidden group">
+                                    <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                                    <p className="text-4xl font-bold text-accent mb-1 relative z-10">{metric.value}</p>
+                                    <p className="text-xs text-white/40 uppercase tracking-widest relative z-10">{metric.label}</p>
+                                </div>
+                            ))}
+                        </div>
+                        {study.metricsNote && (
+                            <p className="mb-16 text-xs leading-relaxed text-white/40">
+                                How this was measured: {study.metricsNote}
+                            </p>
+                        )}
                     </div>
                 )}
 

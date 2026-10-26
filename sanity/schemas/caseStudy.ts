@@ -141,5 +141,11 @@ export default defineType({
                 },
             ],
         }),
+        defineField({
+            name: 'metricsNote',
+            title: 'Metrics Method',
+            type: 'text',
+            description: 'Explain the baseline, timeframe and source for the metrics above.',
+        }),
     ],
 })

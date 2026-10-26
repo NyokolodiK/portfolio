@@ -31,7 +31,8 @@ export const ALL_CASE_STUDIES_QUERY = groq`*[_type == "caseStudy"] | order(date 
   date,
   internal,
   impact,
-  metrics
+  metrics,
+  metricsNote
 }`
 
 export const CASE_STUDY_BY_ID_QUERY = groq`*[_type == "caseStudy" && id.current == $id][0] {
@@ -53,7 +54,8 @@ export const CASE_STUDY_BY_ID_QUERY = groq`*[_type == "caseStudy" && id.current 
   date,
   internal,
   impact,
-  metrics
+  metrics,
+  metricsNote
 }`
 
 export const ALL_CASE_STUDY_IDS_QUERY = groq`*[_type == "caseStudy"] {
