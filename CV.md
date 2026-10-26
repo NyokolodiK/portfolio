@@ -25,7 +25,7 @@ Results-driven **Senior Software Engineer** with over 10 years of experience in 
 
 ### Professional Experience
 
-#### **Nawiri Group** | Senior Software Engineer & AI Enthusiast
+#### **Nawiri Group** | Principal Frontend Engineer
 *2022 – Present*
 - Leading frontend strategy and implementation for complex travel and booking platforms.
 - Architecting AI-powered solutions, including the Agent Assistant, utilizing MCP (Model Context Protocol) and OpenAI APIs.

@@ -49,7 +49,7 @@ function buildSystemPrompt(context) {
     ? `
 PROFILE:
 - Name: ${profile.name || "Kagiso Nyokolodi"}
-- Title: ${profile.title || "Principal Frontend Engineer & AI Product Engineering"}
+- Title: ${profile.title || "Principal Frontend Engineer"}
 - Email: ${profile.email || "knyokolodi@gmail.com"}
 - Phone: ${profile.phone || "+27 72 382 8823"}
 - Location: ${profile.location || "South Africa"}
@@ -59,18 +59,18 @@ PROFILE:
     : `
 PROFILE:
 - Name: Kagiso Nyokolodi
-- Title: Principal Frontend Engineer & AI Product Engineering
+- Title: Principal Frontend Engineer
 - Email: knyokolodi@gmail.com
 - Phone: +27 72 382 8823
 - Location: South Africa
-- Bio: Principal Frontend Engineer & AI Product Engineering at Nawiri Group (2022 - Present), specializing in designing and building scalable, high-performance systems.
+- Bio: Principal Frontend Engineer at Nawiri Group (2022 - Present), specializing in designing and building scalable, high-performance systems.
 `;
 
   const experienceStr = (experience && experience.length > 0)
     ? `WORK EXPERIENCE:
 ${experience.map((exp: any) => `- ${exp.position} at ${exp.company} (${exp.duration})`).join("\n")}`
     : `WORK EXPERIENCE:
-- Principal Frontend Engineer & AI Product Engineering at Nawiri Group (2022 - Present)
+- Principal Frontend Engineer at Nawiri Group (2022 - Present)
 - Principal Frontend Engineer & AI Product Engineering at NTT (July 2020 – 2022)
 - Senior Software Engineer at Dimension Data (October 2018 – March 2020)
 - Software Developer at XPERTEK (September 2015 – September 2018)

@@ -5,8 +5,8 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Resume | Portfolio - Kagiso Nyokolodi",
-  description: "Professional experience, education, and technical skills of Kagiso Nyokolodi, Principal Frontend Engineer.",
+  title: "Principal Frontend Engineer",
+  description: "Principal Frontend Engineer building high-performance web applications, design systems and AI-assisted travel products.",
 };
 
 // Revalidate every hour, or use 0 to always fetch live

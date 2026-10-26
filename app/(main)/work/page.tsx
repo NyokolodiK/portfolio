@@ -10,7 +10,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Resume | Portfolio - Kagiso Nyokolodi",
+  title: "Resume - Principal Frontend Engineer",
   description: "Professional experience, education, and technical skills of Kagiso Nyokolodi, Principal Frontend Engineer.",
 };
 

@@ -12,10 +12,10 @@ export default function StructuredData() {
       'https://github.com/NyokolodiK',
       'https://twitter.com/kagiso_nyokolodi',
     ],
-    jobTitle: 'Principal Frontend Engineer & AI Product Engineering',
+    jobTitle: 'Principal Frontend Engineer',
     worksFor: {
       '@type': 'Organization',
-      name: 'NTT DATA, Inc.',
+      name: 'Nawiri Group',
     },
     address: {
       '@type': 'PostalAddress',
@@ -40,7 +40,7 @@ export default function StructuredData() {
       'Team Leadership',
     ],
     description:
-      'Results-driven Principal Frontend Engineer & AI Product Engineering with expertise in building high-performance web applications. Specializing in React, Next.js, TypeScript, AI integration, and scalable system design.',
+      'Results-driven Principal Frontend Engineer with expertise in building high-performance web applications. Specializing in React, Next.js, TypeScript, AI integration, and scalable system design.',
   }
 
   const websiteStructuredData = {
@@ -49,7 +49,7 @@ export default function StructuredData() {
     name: 'Kagiso Nyokolodi Portfolio',
     url: 'https://www.kagiso-nyokolodi.dev',
     description:
-      'Professional portfolio of Kagiso Nyokolodi, a Principal Frontend Engineer & AI Product Engineering specializing in frontend development, AI integration, and scalable systems.',
+      'Professional portfolio of Kagiso Nyokolodi, a Principal Frontend Engineer specializing in frontend development, AI integration, and scalable systems.',
     author: {
       '@type': 'Person',
       name: 'Kagiso Nyokolodi',
