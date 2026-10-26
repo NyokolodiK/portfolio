@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Briefcase, GraduationCap, Code, User, Sparkles } from "lucide-react";
 import EnhancedSkillCard from "@/components/work/EnhancedSkillCard";
 import LeadershipSection from "@/components/work/LeadershipSection";
+import PlatformNarrative from "@/components/work/PlatformNarrative";
 
 interface WorkClientProps {
     about: {
@@ -103,6 +104,8 @@ const WorkClient = ({ about, experience, education, skills }: WorkClientProps) =
                     </motion.div>
 
                     <LeadershipSection />
+
+                    <PlatformNarrative />
 
                     {/* Experience Section */}
                     <motion.div
