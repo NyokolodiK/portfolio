@@ -45,10 +45,51 @@ export default defineType({
             type: 'text',
         }),
         defineField({
+            name: 'constraints',
+            title: 'Constraints',
+            type: 'array',
+            of: [{ type: 'string' }],
+            description: 'Technical, organisational or delivery constraints that shaped the work.',
+        }),
+        defineField({
+            name: 'options',
+            title: 'Options Considered',
+            type: 'array',
+            of: [
+                {
+                    type: 'object',
+                    fields: [
+                        { name: 'title', type: 'string', title: 'Option' },
+                        { name: 'summary', type: 'text', title: 'Summary' },
+                        { name: 'tradeoffs', type: 'text', title: 'Trade-offs' },
+                    ],
+                },
+            ],
+        }),
+        defineField({
+            name: 'decisions',
+            title: 'Key Decisions',
+            type: 'array',
+            of: [
+                {
+                    type: 'object',
+                    fields: [
+                        { name: 'decision', type: 'string', title: 'Decision' },
+                        { name: 'rationale', type: 'text', title: 'Rationale' },
+                    ],
+                },
+            ],
+        }),
+        defineField({
             name: 'outcomes',
             title: 'Outcomes',
             type: 'array',
             of: [{ type: 'string' }],
+        }),
+        defineField({
+            name: 'lessons',
+            title: "What I'd Do Differently",
+            type: 'text',
         }),
         defineField({
             name: 'techStack',

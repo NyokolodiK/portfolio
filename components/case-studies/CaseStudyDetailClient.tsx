@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CheckCircle2, Zap, Target, Box, Calendar, Lock, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Zap, Target, Box, Calendar, GitBranch, Lightbulb, Lock, Scale, ShieldAlert, Sparkles } from "lucide-react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -115,6 +115,68 @@ const CaseStudyDetailClient = ({ study }: CaseStudyDetailClientProps) => {
                         </div>
                     </div>
 
+                    {study.constraints?.length > 0 && (
+                        <div className="space-y-8">
+                            <div className="flex items-center gap-3 text-accent">
+                                <ShieldAlert className="h-6 w-6" />
+                                <h2 className="text-xl font-bold uppercase tracking-wider">Constraints</h2>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {study.constraints.map((constraint: string, idx: number) => (
+                                    <div key={idx} className="rounded-xl border border-white/10 bg-white/5 p-5 text-sm leading-relaxed text-white/70">
+                                        {constraint}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {study.options?.length > 0 && (
+                        <div className="space-y-8">
+                            <div className="flex items-center gap-3 text-accent">
+                                <Scale className="h-6 w-6" />
+                                <h2 className="text-xl font-bold uppercase tracking-wider">Options Considered</h2>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {study.options.map((option: { title: string; summary?: string; tradeoffs?: string }, idx: number) => (
+                                    <div key={idx} className="rounded-xl border border-white/10 bg-[#232329] p-6">
+                                        <h3 className="mb-3 text-lg font-semibold text-white">{option.title}</h3>
+                                        {option.summary && (
+                                            <p className="mb-3 text-sm leading-relaxed text-white/60">{option.summary}</p>
+                                        )}
+                                        {option.tradeoffs && (
+                                            <p className="text-sm leading-relaxed text-white/50">
+                                                <span className="font-semibold text-accent">Trade-offs:</span> {option.tradeoffs}
+                                            </p>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {study.decisions?.length > 0 && (
+                        <div className="space-y-8">
+                            <div className="flex items-center gap-3 text-accent">
+                                <GitBranch className="h-6 w-6" />
+                                <h2 className="text-xl font-bold uppercase tracking-wider">Key Decisions</h2>
+                            </div>
+                            <div className="space-y-4">
+                                {study.decisions.map((item: { decision: string; rationale?: string }, idx: number) => (
+                                    <div key={idx} className="flex gap-5 rounded-xl border border-white/10 bg-white/5 p-6">
+                                        <span className="text-sm font-bold text-accent">{String(idx + 1).padStart(2, "0")}</span>
+                                        <div>
+                                            <h3 className="font-semibold text-white">{item.decision}</h3>
+                                            {item.rationale && (
+                                                <p className="mt-2 text-sm leading-relaxed text-white/60">{item.rationale}</p>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
                     {/* Outcomes */}
                     <div className="space-y-10">
                         <div className="flex items-center gap-3 text-accent justify-center">
@@ -137,6 +199,16 @@ const CaseStudyDetailClient = ({ study }: CaseStudyDetailClientProps) => {
                             ))}
                         </div>
                     </div>
+
+                    {study.lessons && (
+                        <div className="rounded-2xl border border-accent/20 bg-accent/5 p-8">
+                            <div className="mb-4 flex items-center gap-3 text-accent">
+                                <Lightbulb className="h-6 w-6" />
+                                <h2 className="text-xl font-bold uppercase tracking-wider">What I&apos;d Do Differently</h2>
+                            </div>
+                            <p className="leading-relaxed text-white/70">{study.lessons}</p>
+                        </div>
+                    )}
 
                     {/* Tech Stack */}
                     <div className="space-y-8 text-center bg-white/5 p-12 rounded-3xl border border-white/10">
