@@ -6,7 +6,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date()
   let caseStudies: { id?: string }[] = []
 
-  if (process.env.SANITY_PROJECT_ID && process.env.SANITY_DATASET) {
+  const projectId = process.env.SANITY_PROJECT_ID || process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
+  const dataset = process.env.SANITY_DATASET || process.env.NEXT_PUBLIC_SANITY_DATASET
+
+  if (projectId && dataset) {
     const { client } = await import('@/sanity/lib/client')
     caseStudies = await client.fetch(ALL_CASE_STUDY_IDS_QUERY)
   }
