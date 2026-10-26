@@ -165,6 +165,7 @@ const ProjectGrid = ({ initialProjects = [] }: ProjectGridProps) => {
                                                         href={project.live || '#'}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
+                                                        aria-label={`Open live demo for ${project.title}`}
                                                         whileHover={{ scale: 1.2, rotate: 5 }}
                                                         whileTap={{ scale: 0.9 }}
                                                         className="bg-accent text-primary p-4 rounded-full"
@@ -185,6 +186,7 @@ const ProjectGrid = ({ initialProjects = [] }: ProjectGridProps) => {
                                                         href={project.github || '#'}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
+                                                        aria-label={`View source code for ${project.title}`}
                                                         whileHover={{ scale: 1.2, rotate: -5 }}
                                                         whileTap={{ scale: 0.9 }}
                                                         className="bg-white/10 backdrop-blur-sm text-white p-4 rounded-full border border-white/20"

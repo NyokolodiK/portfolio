@@ -29,6 +29,7 @@ export default function ChatHeader({
           variant="outlined"
           size="sm"
           onClick={onClearChat}
+          aria-label="Clear chat"
           className="w-8 h-8 p-0"
           title="Clear Chat"
         >
@@ -39,6 +40,7 @@ export default function ChatHeader({
             variant="outlined"
             size="sm"
             onClick={onToggleHistory}
+            aria-label="Toggle conversation history"
             className="w-8 h-8 p-0"
             title="Conversation History"
           >
@@ -49,6 +51,7 @@ export default function ChatHeader({
           variant="outlined"
           size="sm"
           onClick={onToggleFullScreen}
+          aria-label={isFullScreen ? "Minimize chat" : "Expand chat"}
           className="w-8 h-8 p-0"
           title={isFullScreen ? "Minimize" : "Fullscreen"}
         >

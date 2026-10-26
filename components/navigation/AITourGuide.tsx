@@ -115,6 +115,7 @@ export default function AITourGuide() {
           variant="outlined"
           size="sm"
           onClick={startTour}
+          aria-label="Start tour"
           className="fixed bottom-4 left-4 z-40 flex items-center gap-2 shadow-lg hover:shadow-xl transition-shadow"
         >
           <Lightbulb className="h-4 w-4" />
@@ -137,6 +138,7 @@ export default function AITourGuide() {
               </div>
               <button
                 onClick={handleSkip}
+                aria-label="Dismiss tour"
                 className="p-1 hover:bg-white/10 rounded transition-colors"
               >
                 <X className="h-4 w-4 text-white/60" />

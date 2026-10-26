@@ -8,6 +8,7 @@ export default function ChatTrigger({ isOpen, onClick }) {
   return (
     <Button
       onClick={onClick}
+      aria-label={isOpen ? "Close chat" : "Open chat"}
       className="h-14 w-14 rounded-full bg-accent hover:bg-accent-hover text-primary shadow-lg p-0 relative"
       size="sm"
     >

@@ -21,7 +21,7 @@ const Social = ({ iconStyles, containerStyles, socials = [] }: SocialProps) => {
   return (
     <div className={containerStyles}>
       {socials.map((social) => (
-        <Link href={social.url} key={social.url} className={iconStyles} target="_blank" rel="noopener noreferrer">
+        <Link href={social.url} key={social.url} aria-label={social.platform} className={iconStyles} target="_blank" rel="noopener noreferrer">
           {ICON_MAP[social.iconName] || <FaIcons.FaGithub />}
         </Link>
       ))}
