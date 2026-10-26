@@ -1,6 +1,7 @@
 "use client";
 
 import Social from "@/components/Social";
+import PrincipalFocus from "@/components/home/PrincipalFocus";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
 import { FiDownload, FiArrowRight } from "react-icons/fi";
@@ -130,6 +131,8 @@ const HomeClient = ({ profile }: HomeClientProps) => {
                 >
                     <Stats stats={profile.stats} />
                 </motion.div>
+
+                <PrincipalFocus />
             </div>
         </section>
     );
