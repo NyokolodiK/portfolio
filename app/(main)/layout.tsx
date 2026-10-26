@@ -21,7 +21,9 @@ export default function MainLayout({
         <ThemeProvider>
           <Header />
           <StairTransition />
-          <PageTransition>{children}</PageTransition>
+          <div className="pb-20 sm:pb-0">
+            <PageTransition>{children}</PageTransition>
+          </div>
           <ChatWrapper />
         </ThemeProvider>
     </div>
