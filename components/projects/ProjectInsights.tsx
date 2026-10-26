@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, TrendingUp, Users, Clock, Code2 } from "lucide-react";
+import { BarChart3, TrendingUp, Users, Clock, Code2 } from "lucide-react";
 
 interface ProjectInsightsProps {
   metrics: {
@@ -21,8 +21,8 @@ export default function ProjectInsights({ metrics, stack }: ProjectInsightsProps
       className="bg-accent/5 border border-accent/20 rounded-lg p-4 mb-4"
     >
       <div className="flex items-center gap-2 mb-3">
-        <Sparkles className="h-4 w-4 text-accent" />
-        <span className="text-sm font-semibold text-accent">AI Project Insights</span>
+        <BarChart3 className="h-4 w-4 text-accent" />
+        <span className="text-sm font-semibold text-accent">Project Snapshot</span>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">

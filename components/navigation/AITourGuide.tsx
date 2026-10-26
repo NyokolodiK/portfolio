@@ -37,8 +37,8 @@ const TOUR_STEPS: { [key: string]: TourStep[] } = {
       description: "Here are some of the projects I'm most proud of, with detailed insights.",
     },
     {
-      title: "AI Project Insights",
-      description: "Each project includes AI-powered metrics showing complexity, team size, and duration.",
+      title: "Project Snapshot",
+      description: "Each project includes complexity, team size, and duration at a glance.",
     }
   ],
   "/work": [
@@ -48,7 +48,7 @@ const TOUR_STEPS: { [key: string]: TourStep[] } = {
     },
     {
       title: "Interactive Skill Cards",
-      description: "Hover over any skill to see detailed proficiency insights powered by AI.",
+      description: "Hover over any skill to see detailed proficiency insights.",
     }
   ],
   "/services": [
