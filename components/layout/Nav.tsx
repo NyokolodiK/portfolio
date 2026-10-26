@@ -8,7 +8,7 @@ const Nav = () => {
   const pathName = usePathname();
 
   return (
-    <nav className="flex gap-8">
+    <nav className="flex gap-6">
       {links.map((link) => (
         <Link
           href={link.href}
