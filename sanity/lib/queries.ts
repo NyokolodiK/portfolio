@@ -68,7 +68,6 @@ export const PROFILE_QUERY = groq`*[_type == "profile"][0] {
   email,
   phone,
   location,
-  address,
   stats,
   socials,
   "resumeUrl": resume.asset->url

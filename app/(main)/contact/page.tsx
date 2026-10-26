@@ -33,8 +33,8 @@ export default async function ContactPage() {
     },
     {
       icon: <FaMapMarkerAlt />,
-      title: "Address",
-      description: profile.address || "",
+      title: "Location",
+      description: profile.location || "South Africa",
     },
   ];
 
