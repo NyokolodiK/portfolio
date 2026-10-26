@@ -40,7 +40,7 @@ const CaseStudyGridClient = ({ caseStudies }: CaseStudyGridClientProps) => {
                         Case Studies
                     </h1>
                     <p className="text-white/60 max-w-2xl mx-auto text-lg mb-8">
-                        Comprehensive analysis of architectural shifts, legacy migrations, and solving complex problems at scale.
+                        Comprehensive analysis of architectural shifts, legacy migrations, and solving complex problems at scale. Internal systems are presented without public links or screenshots.
                     </p>
 
                     <Link href="/" className="inline-flex items-center gap-2 text-accent hover:text-accent-hover transition-colors">

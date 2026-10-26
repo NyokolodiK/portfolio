@@ -43,6 +43,13 @@ export default defineType({
             },
         }),
         defineField({
+            name: 'internal',
+            title: 'Internal System',
+            type: 'boolean',
+            description: 'Exclude this project from the public projects page.',
+            initialValue: false,
+        }),
+        defineField({
             name: 'live',
             title: 'Live URL',
             type: 'url',

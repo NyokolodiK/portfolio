@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle2, Zap, Target, Box, Calendar, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Zap, Target, Box, Calendar, Lock, Sparkles } from "lucide-react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -46,6 +46,28 @@ const CaseStudyDetailClient = ({ study }: CaseStudyDetailClientProps) => {
                         &quot;{study.description}&quot;
                     </p>
                 </div>
+
+                {/* Internal System Notice */}
+                {study.internal && (
+                    <div className="mb-16 flex flex-col gap-4 rounded-2xl border border-accent/20 bg-accent/5 p-8 sm:flex-row sm:items-start">
+                        <div className="rounded-lg bg-accent/10 p-3 text-accent">
+                            <Lock className="h-5 w-5" />
+                        </div>
+                        <div className="flex-1">
+                            <p className="mb-2 font-semibold text-white">Internal system</p>
+                            <p className="text-white/60 leading-relaxed">
+                                This work is covered by confidentiality obligations. No public demo, source code or screenshots are available.
+                            </p>
+                            <Link
+                                href="/contact"
+                                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+                            >
+                                Request a walkthrough
+                                <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    </div>
+                )}
 
                 {/* Metrics Bar */}
                 {study.metrics && (
@@ -138,7 +160,7 @@ const CaseStudyDetailClient = ({ study }: CaseStudyDetailClientProps) => {
                         <Sparkles className="h-32 w-32 text-accent" />
                     </div>
                     <h2 className="text-3xl font-bold text-white mb-6 relative z-10">&quot;{study.impact}&quot;</h2>
-                    <p className="text-accent uppercase tracking-widest text-sm font-bold opacity-80">Senior Engineering Impact</p>
+                    <p className="text-accent uppercase tracking-widest text-sm font-bold opacity-80">Principal Engineering Impact</p>
                 </div>
             </div>
         </motion.section>

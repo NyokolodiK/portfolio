@@ -4,8 +4,8 @@ import ProjectGrid from "@/components/projects/ProjectGrid";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects | Portfolio",
-  description: "Explore my latest work showcasing modern web technologies, innovative solutions, and best practices in software development.",
+  title: "Public Projects",
+  description: "Public side projects and experiments. Internal product work is documented as confidential case studies.",
 };
 
 // Revalidate every hour, or use 0 to always fetch live

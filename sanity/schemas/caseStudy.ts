@@ -75,6 +75,13 @@ export default defineType({
             type: 'string',
         }),
         defineField({
+            name: 'internal',
+            title: 'Internal System',
+            type: 'boolean',
+            description: 'Show a confidentiality notice and avoid public links or screenshots.',
+            initialValue: false,
+        }),
+        defineField({
             name: 'impact',
             title: 'Impact Statement',
             type: 'string',

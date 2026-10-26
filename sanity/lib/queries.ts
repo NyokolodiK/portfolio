@@ -1,6 +1,6 @@
 import { groq } from 'next-sanity'
 
-export const ALL_PROJECTS_QUERY = groq`*[_type == "project"] | order(_createdAt desc) {
+export const ALL_PROJECTS_QUERY = groq`*[_type == "project" && internal != true] | order(_createdAt desc) {
   _id,
   title,
   description,
@@ -25,6 +25,7 @@ export const ALL_CASE_STUDIES_QUERY = groq`*[_type == "caseStudy"] | order(date 
   techStack,
   category,
   date,
+  internal,
   impact,
   metrics
 }`
@@ -42,6 +43,7 @@ export const CASE_STUDY_BY_ID_QUERY = groq`*[_type == "caseStudy" && id.current 
   techStack,
   category,
   date,
+  internal,
   impact,
   metrics
 }`

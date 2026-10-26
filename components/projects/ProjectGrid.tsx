@@ -11,6 +11,7 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip";
 import Image from "next/image";
+import Link from "next/link";
 import ProjectInsights from "@/components/projects/ProjectInsights";
 
 interface ProjectGridProps {
@@ -54,11 +55,18 @@ const ProjectGrid = ({ initialProjects = [] }: ProjectGridProps) => {
                         <span className="text-accent font-semibold uppercase tracking-wider">Portfolio</span>
                     </div>
                     <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-                        Featured Projects
+                        Public Projects
                     </h1>
                     <p className="text-white/60 max-w-2xl mx-auto text-lg">
-                        Explore my latest work showcasing modern web technologies, innovative solutions, and best practices in software development.
+                        Public side projects and experiments. Internal product work is documented as confidential case studies.
                     </p>
+                    <Link
+                        href="/case-studies"
+                        className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+                    >
+                        Read the case studies
+                        <BsArrowUpRight className="h-4 w-4" />
+                    </Link>
                 </motion.div>
 
                 {/* Filter Buttons */}

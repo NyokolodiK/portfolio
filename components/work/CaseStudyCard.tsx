@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, ChevronRight, TrendingUp, Cpu, RefreshCcw } from "lucide-react";
+import { BookOpen, ChevronRight, TrendingUp, Cpu, Lock, RefreshCcw } from "lucide-react";
 import Link from "next/link";
 
 interface CaseStudyCardProps {
@@ -37,6 +37,12 @@ const CaseStudyCard = ({ caseStudy, index }: CaseStudyCardProps) => {
                             <span className="text-xs font-semibold text-accent/60 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full mb-2">
                                 {caseStudy.category}
                             </span>
+                            {caseStudy.internal && (
+                                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-white/60 uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full mb-2">
+                                    <Lock className="h-3 w-3" />
+                                    Internal
+                                </span>
+                            )}
                             <span className="text-[10px] text-white/40 uppercase tracking-tighter">{caseStudy.date}</span>
                         </div>
                     </div>
