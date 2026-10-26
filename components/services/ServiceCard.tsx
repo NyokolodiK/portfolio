@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
+import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 interface ServiceCardProps {
@@ -74,13 +75,13 @@ export default function ServiceCard({
             ))}
           </div>
 
-          <motion.button
-            whileHover={{ x: 5 }}
-            className="flex items-center gap-2 text-accent font-semibold group/btn"
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 text-accent font-semibold group/btn"
           >
-            <span>Learn more</span>
+            <span>Discuss this service</span>
             <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-          </motion.button>
+          </Link>
         </div>
 
         <motion.div
