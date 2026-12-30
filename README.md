@@ -1,79 +1,39 @@
-# Professional Portfolio | Next.js 15 & Sanity CMS
+# Kagiso Matthews Nyokolodi — Portfolio
 
-A high-performance, fully dynamic portfolio built with the latest web technologies. This project features a seamless integration between Next.js 15 (Server Components) and Sanity CMS, providing a modern architecture for content management and rapid delivery.
+Principal Software Engineer & AI Engineer (Frontend Focused) portfolio built with **Vite**, **React 19**, **TypeScript**, and **Tailwind CSS v4**.
 
-## 🚀 Teck Stack
+## Features
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Server Components)
-- **CMS**: [Sanity.io](https://www.sanity.io/) (Headless CMS)
-- **Styling**: Tailwind CSS & Framer Motion (Animations)
-- **Icons**: Lucide React & React Icons
-- **Deployment**: Optimized for Vercel
+- **Hero & Live Craft Preview**: Interactive preview switcher showcasing the Nawiri AI Agent Assistant, Quick Builder 4-step workflow, and Nyokolodi Transit Gauteng corridor pricing.
+- **Featured Case Studies**: Horizontal snap-scrolling carousel opening into deep-linked (`#study=<id>`) full-page architectural breakdowns with View Transitions support.
+- **About & Live SAST Clock**: Engineering narrative, real-time Pretoria/Centurion (`SAST / UTC+2`) clock with EU/US overlap indicators, and tabbed technical stack.
+- **Experience Timeline**: Filterable career history (`Leadership & AI`, `Full-Stack`, `Cloud & Early Career`).
+- **Ventures & Credentials**: Independent AI/SaaS builds, education, and filterable DataCamp & LinkedIn Learning certifications.
+- **Command Palette (`⌘K` / `Ctrl+K`)**: Native `<dialog>` modal with `closedby="any"` light-dismiss, keyboard arrow navigation, and quick actions.
+- **Accessible Contact Form**: Validated inquiry form with blur/submit validation, `aria-invalid` / `aria-describedby` wiring, and focus management.
 
-## ✨ Key Features
-
-- **SSR & ISR**: Server-Side Rendering for dynamic data and Incremental Static Regeneration (1-hour revalidation) for static pages to ensure performance and SEO.
-- **Integrated CMS**: Manage Projects, Case Studies, Services, Profile, and Resume details directly through the built-in [Sanity Studio](/studio).
-- **Dynamic Metadata**: Automatic SEO optimization for all pages.
-- **Glassmorphic Design**: Modern, premium UI with smooth animations and interactive 3D elements.
-- **Responsive**: Fully optimized for all device sizes.
-
-## 🛠️ Getting Started
-
-### 1. Environment Setup
-
-Create a `.env` file in the root directory and add the following:
-
-```env
-# Sanity Configuration
-NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id_here
-NEXT_PUBLIC_SANITY_DATASET=production
-
-# Write token for migration (internal use)
-SANITY_API_WRITE_TOKEN=your_write_token_here
-
-# Email Configuration (Nodemailer)
-EMAIL_USER=your_email@gmail.com
-EMAIL_PASS=your_app_password
-```
-
-### 2. Installation
+## Scripts
 
 ```bash
-npm install
+npm run dev        # Start Vite development server
+npm run build      # Type-check and build production bundle to dist/
+npm run preview    # Preview production build locally
+npm run typecheck  # Run TypeScript compiler check
+npm test           # Run Vitest unit & component tests
 ```
 
-### 3. Run Development Server
+## Project Structure
 
-```bash
-npm run dev
+```text
+src/
+├── components/
+│   ├── layout/      # Navbar, native-dialog CommandPalette, Footer
+│   ├── previews/    # Interactive SVG/HTML case study previews
+│   ├── sections/    # Hero, CaseStudiesCarousel, CaseStudyFullPage, About, Experience, Ventures, Credentials, Contact
+│   └── ui/          # NeuralMeshCanvas, SpotlightCard, Toast
+├── data/            # Immutable domain constants
+├── hooks/           # Focused React hooks (scroll, section observer, clock, case study routing, form)
+├── lib/             # Pure utilities and contact service adapter
+├── test/            # Vitest setup
+└── types/           # TypeScript domain interfaces
 ```
-
-Visit:
-- Website: [http://localhost:3000](http://localhost:3000)
-- Sanity Studio: [http://localhost:3000/studio](http://localhost:3000/studio)
-
-## 📦 Production Readiness
-
-To build the project for production:
-
-```bash
-npm run build
-```
-
-This will:
-1. Validate TypeScript types.
-2. Prerender static pages (Home, Services, etc.).
-3. Optimize images and assets.
-4. Prepare the dynamic server routes.
-
-### Final Verification Checklist
-- [x] All hardcoded data migrated to Sanity.
-- [x] Images configured for `cdn.sanity.io`.
-- [x] Server Components implemented for all data-fetching routes.
-- [x] Metadata optimized for SEO.
-- [x] Build successfully passes type-checking and prerendering.
-
-## 📄 License
-
-[MIT](LICENSE)
