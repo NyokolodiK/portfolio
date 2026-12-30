@@ -13,8 +13,8 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# vite build
+/dist/
 /out/
 
 # production
