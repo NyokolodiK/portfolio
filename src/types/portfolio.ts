@@ -21,6 +21,7 @@ export interface Profile {
   websiteUrl: string;
   githubHandle: string;
   githubUrl: string;
+  resumeUrl: string;
   metrics: ProfileMetric[];
 }
 

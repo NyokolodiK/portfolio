@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Copy, Github, Layers, Navigation, Search } from 'lucide-react';
+import { Copy, FileText, Github, Layers, Navigation, Search } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio';
 import type { CaseStudy } from '../../types/portfolio';
@@ -120,6 +120,17 @@ export function CommandPalette({
         icon: Copy,
         run: () => {
           onCopyEmail();
+          onClose();
+        },
+      },
+      {
+        id: 'action-resume',
+        group: 'Quick Actions',
+        label: 'Open Resume / CV (PDF)',
+        shortcut: 'External',
+        icon: FileText,
+        run: () => {
+          window.open(PROFILE.resumeUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },

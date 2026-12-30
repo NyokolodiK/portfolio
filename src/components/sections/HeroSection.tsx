@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Command } from 'lucide-react';
+import { ArrowRight, Command, FileText } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import {
@@ -66,6 +66,16 @@ export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSection
               >
                 Start a Conversation
               </button>
+
+              <a
+                href={PROFILE.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#080B14] px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-[#00FF9D]/45 hover:text-[#00FF9D]"
+              >
+                <FileText className="h-4 w-4 text-[#00FF9D]" aria-hidden="true" />
+                Resume
+              </a>
 
               <button
                 type="button"

@@ -24,6 +24,7 @@ export const PROFILE: Profile = {
   websiteUrl: 'https://kagiso-nyokolodi.dev',
   githubHandle: '@KagisoNyokolodi',
   githubUrl: 'https://github.com/KagisoNyokolodi',
+  resumeUrl: 'https://drive.google.com/file/d/15AO2Kp8wzoYP3Vex8s3O9P3mdzRuumhv/view?usp=sharing',
   metrics: [
     { value: '13+', label: 'Years Engineering' },
     { value: '50+', label: 'Projects Delivered' },
