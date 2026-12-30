@@ -20,6 +20,8 @@ export const PROFILE: Profile = {
   status:
     'Open to Remote Principal / Senior Frontend & AI Roles · Gauteng, South Africa (SAST / UTC+2)',
   email: 'knyokolodi@gmail.com',
+  phoneDisplay: '+27 72 382 8823',
+  whatsappNumber: '27723828823',
   website: 'kagiso-nyokolodi.dev',
   websiteUrl: 'https://kagiso-nyokolodi.dev',
   githubHandle: '@KagisoNyokolodi',

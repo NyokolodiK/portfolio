@@ -1,4 +1,4 @@
-import { CheckCircle2, Copy, ExternalLink, Github, Globe, Mail, MapPin, Send } from 'lucide-react';
+import { CheckCircle2, Copy, ExternalLink, Github, Globe, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { PROFILE, PROJECT_TYPES } from '../../data/portfolio';
 import { useContactForm } from '../../hooks/useContactForm';
 import type { ContactService } from '../../types/portfolio';
@@ -125,16 +125,29 @@ export function ContactSection({
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="font-display text-2xl font-semibold text-zinc-100">
-                  Inquiry Received
+                  Ready for WhatsApp
                 </h3>
                 <p className="mt-2 max-w-md text-sm text-zinc-400">{confirmation.message}</p>
-                <button
-                  type="button"
-                  onClick={resetForm}
-                  className="mt-6 rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2 font-mono text-xs text-zinc-200 hover:border-[#00F0FF]/40"
-                >
-                  Send Another Message
-                </button>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  {confirmation.whatsappUrl && (
+                    <a
+                      href={confirmation.whatsappUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00F0FF] to-[#00FF9D] px-4 py-2 font-mono text-xs font-semibold text-[#03040A] transition-opacity hover:opacity-90"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Open WhatsApp
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="rounded-xl border border-white/[0.12] bg-white/[0.04] px-4 py-2 font-mono text-xs text-zinc-200 hover:border-[#00F0FF]/40"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate aria-label="Contact inquiry" className="space-y-4">
@@ -260,8 +273,8 @@ export function ContactSection({
                   disabled={status === 'submitting'}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00F0FF] to-[#00FF9D] px-6 py-3 text-sm font-semibold text-[#03040A] transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  {status === 'submitting' ? 'Opening WhatsApp...' : 'Send via WhatsApp'}
                 </button>
               </form>
             )}

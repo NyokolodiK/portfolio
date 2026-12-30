@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createContactServiceAdapter, filterByPredicate } from './utils';
+import { buildWhatsAppUrl, createContactServiceAdapter, filterByPredicate } from './utils';
 
 describe('filterByPredicate', () => {
   const items = [
@@ -20,21 +20,30 @@ describe('filterByPredicate', () => {
   });
 });
 
+describe('buildWhatsAppUrl', () => {
+  it('encodes inquiry details into a wa.me URL', () => {
+    const url = buildWhatsAppUrl(
+      {
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        projectType: 'Principal Frontend Role',
+        message: 'Let us discuss a frontend architecture role.',
+      },
+      '27723828823'
+    );
+    expect(url.startsWith('https://wa.me/27723828823?text=')).toBe(true);
+    expect(decodeURIComponent(url)).toContain('Ada Lovelace');
+    expect(decodeURIComponent(url)).toContain('Principal Frontend Role');
+  });
+});
+
 describe('createContactServiceAdapter', () => {
   afterEach(() => {
-    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
-  it('posts to /api/contact and returns confirmation for valid payloads', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({
-        ok: true,
-        refId: 'KN-TEST1',
-        message: 'Thank you, Ada. Your inquiry has been delivered (KN-TEST1).',
-      }),
-    });
-    vi.stubGlobal('fetch', fetchMock);
+  it('opens WhatsApp with pre-filled inquiry for valid payloads', async () => {
+    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
 
     const adapter = createContactServiceAdapter();
     const res = await adapter.submit({
@@ -44,32 +53,14 @@ describe('createContactServiceAdapter', () => {
       message: 'We would love to chat about a Principal Frontend role.',
     });
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/api/contact',
-      expect.objectContaining({ method: 'POST' })
+    expect(openSpy).toHaveBeenCalledWith(
+      expect.stringContaining('https://wa.me/27723828823?text='),
+      '_blank',
+      'noopener,noreferrer'
     );
     expect(res.ok).toBe(true);
-    expect(res.refId).toBe('KN-TEST1');
-  });
-
-  it('surfaces server error messages when /api/contact fails', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: async () => ({ ok: false, error: 'Service unavailable' }),
-      })
-    );
-
-    const adapter = createContactServiceAdapter();
-    await expect(
-      adapter.submit({
-        name: 'Ada Lovelace',
-        email: 'ada@example.com',
-        projectType: 'Principal Frontend Role',
-        message: 'Testing error propagation from server.',
-      })
-    ).rejects.toThrow('Service unavailable');
+    expect(res.refId).toMatch(/^WA-/);
+    expect(res.whatsappUrl).toContain('https://wa.me/27723828823?text=');
   });
 
   it('rejects when required fields are empty', async () => {

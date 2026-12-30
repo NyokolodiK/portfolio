@@ -17,6 +17,8 @@ export interface Profile {
   timezoneLabel: string;
   status: string;
   email: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
   website: string;
   websiteUrl: string;
   githubHandle: string;
@@ -115,6 +117,7 @@ export interface ContactResponse {
   ok: boolean;
   refId: string;
   message: string;
+  whatsappUrl?: string;
 }
 
 export interface ContactService {

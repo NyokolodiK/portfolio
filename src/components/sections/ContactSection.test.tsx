@@ -16,7 +16,7 @@ describe('ContactSection', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    fireEvent.click(screen.getByRole('button', { name: /send via whatsapp/i }));
 
     expect(await screen.findByText(/please enter your full name/i)).toBeInTheDocument();
     expect(screen.getByText(/please enter a valid email address/i)).toBeInTheDocument();
@@ -25,12 +25,13 @@ describe('ContactSection', () => {
     expect(mockService.submit).not.toHaveBeenCalled();
   });
 
-  it('submits valid inquiry and renders confirmation', async () => {
+  it('submits valid inquiry and renders WhatsApp confirmation link', async () => {
     const mockService: ContactService = {
       submit: vi.fn().mockResolvedValue({
         ok: true,
-        refId: 'KN-TEST123',
-        message: 'Thank you, Kagiso. Your inquiry has been queued (KN-TEST123).',
+        refId: 'WA-TEST123',
+        whatsappUrl: 'https://wa.me/27723828823?text=Hello',
+        message: 'Thanks, Kagiso. WhatsApp has been opened with your pre-filled message.',
       }),
     };
     const onNotify = vi.fn();
@@ -53,11 +54,15 @@ describe('ContactSection', () => {
       target: { value: 'Looking to collaborate on an AI architecture engagement.' },
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+    fireEvent.click(screen.getByRole('button', { name: /send via whatsapp/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/inquiry received/i)).toBeInTheDocument();
+      expect(screen.getByText(/ready for whatsapp/i)).toBeInTheDocument();
     });
+    expect(screen.getByRole('link', { name: /open whatsapp/i })).toHaveAttribute(
+      'href',
+      'https://wa.me/27723828823?text=Hello'
+    );
     expect(onNotify).toHaveBeenCalledWith('Message sent successfully');
   });
 });
