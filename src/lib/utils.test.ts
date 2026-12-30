@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createContactServiceAdapter, filterByPredicate } from './utils';
 
 describe('filterByPredicate', () => {
@@ -21,7 +21,21 @@ describe('filterByPredicate', () => {
 });
 
 describe('createContactServiceAdapter', () => {
-  it('returns a queued reference id for valid payloads', async () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('posts to /api/contact and returns confirmation for valid payloads', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        refId: 'KN-TEST1',
+        message: 'Thank you, Ada. Your inquiry has been delivered (KN-TEST1).',
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
     const adapter = createContactServiceAdapter();
     const res = await adapter.submit({
       name: 'Ada Lovelace',
@@ -29,9 +43,33 @@ describe('createContactServiceAdapter', () => {
       projectType: 'Principal Frontend Role',
       message: 'We would love to chat about a Principal Frontend role.',
     });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/contact',
+      expect.objectContaining({ method: 'POST' })
+    );
     expect(res.ok).toBe(true);
-    expect(res.refId).toMatch(/^KN-/);
-    expect(res.message).toContain('Ada');
+    expect(res.refId).toBe('KN-TEST1');
+  });
+
+  it('surfaces server error messages when /api/contact fails', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: false,
+        json: async () => ({ ok: false, error: 'Service unavailable' }),
+      })
+    );
+
+    const adapter = createContactServiceAdapter();
+    await expect(
+      adapter.submit({
+        name: 'Ada Lovelace',
+        email: 'ada@example.com',
+        projectType: 'Principal Frontend Role',
+        message: 'Testing error propagation from server.',
+      })
+    ).rejects.toThrow('Service unavailable');
   });
 
   it('rejects when required fields are empty', async () => {
