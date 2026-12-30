@@ -38,15 +38,15 @@ export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSection
             </div>
 
             <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-zinc-50 sm:text-6xl">
-              Principal Frontend &amp;{' '}
+              Principal Frontend, Senior Full-Stack &amp;{' '}
               <span className="font-serif bg-gradient-to-r from-[#00F0FF] to-[#00FF9D] bg-clip-text italic font-normal text-transparent">
-                AI Systems
+                AI
               </span>{' '}
               Engineer
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              13+ years shipping scalable React, TypeScript, and Next.js platforms — currently architecting travel booking ecosystems and embeddable AI agents at Nawiri Group.
+              13+ years shipping scalable React, TypeScript, Next.js, and Node.js / FastAPI platforms — currently architecting travel booking ecosystems and embeddable AI agents at Nawiri Group.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

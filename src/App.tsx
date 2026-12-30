@@ -18,7 +18,7 @@ import { VenturesSection } from './components/sections/VenturesSection';
 import { CredentialsSection } from './components/sections/CredentialsSection';
 import { ContactSection } from './components/sections/ContactSection';
 
-const DEFAULT_TITLE = `${PROFILE.name} — Principal Frontend & AI Systems Engineer`;
+const DEFAULT_TITLE = `${PROFILE.name} — ${PROFILE.role}`;
 
 export default function App() {
   const scrollProgress = useScrollProgress();

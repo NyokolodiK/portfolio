@@ -21,7 +21,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
             </span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Open to remote Principal / Senior Frontend &amp; AI Engineering roles and selective advisory work. Reach out directly through any channel below.
+            Open to remote Principal Frontend, Senior Full-Stack &amp; AI Engineering roles and selective advisory work. Reach out directly through any channel below.
           </p>
         </div>
 
