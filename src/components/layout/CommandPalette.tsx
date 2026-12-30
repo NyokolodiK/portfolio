@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Copy, FileText, Github, Layers, Navigation, Search } from 'lucide-react';
+import { Copy, FileText, Github, Layers, Linkedin, Navigation, Search } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio';
 import type { CaseStudy } from '../../types/portfolio';
@@ -131,6 +131,17 @@ export function CommandPalette({
         icon: FileText,
         run: () => {
           window.open(PROFILE.resumeUrl, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      },
+      {
+        id: 'action-linkedin',
+        group: 'Quick Actions',
+        label: `Open LinkedIn (${PROFILE.linkedinHandle})`,
+        shortcut: 'External',
+        icon: Linkedin,
+        run: () => {
+          window.open(PROFILE.linkedinUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },

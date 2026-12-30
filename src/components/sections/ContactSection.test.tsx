@@ -14,9 +14,13 @@ describe('ContactSection', () => {
       'href',
       'https://wa.me/27723828823'
     );
+    expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/kagiso-nyokolodi'
+    );
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute(
       'href',
-      'https://github.com/KagisoNyokolodi'
+      'https://github.com/NyokolodiK'
     );
     expect(screen.getByRole('link', { name: /resume \/ cv/i })).toHaveAttribute(
       'href',

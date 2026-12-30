@@ -1,4 +1,4 @@
-import { Copy, ExternalLink, FileText, Github, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Copy, ExternalLink, FileText, Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
@@ -25,7 +25,7 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <SpotlightCard className="p-5">
             <button
               type="button"
@@ -59,6 +59,26 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
                     WhatsApp
                   </p>
                   <p className="text-sm font-medium text-zinc-100">{PROFILE.phoneDisplay}</p>
+                </div>
+              </div>
+              <ExternalLink className="h-4 w-4 text-zinc-500" aria-hidden="true" />
+            </a>
+          </SpotlightCard>
+
+          <SpotlightCard className="p-5">
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between"
+            >
+              <div className="flex items-center gap-3">
+                <Linkedin className="h-5 w-5 text-[#00F0FF]" aria-hidden="true" />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                    LinkedIn
+                  </p>
+                  <p className="text-sm font-medium text-zinc-100">{PROFILE.linkedinHandle}</p>
                 </div>
               </div>
               <ExternalLink className="h-4 w-4 text-zinc-500" aria-hidden="true" />
@@ -104,26 +124,19 @@ export function ContactSection({ onCopyEmail }: ContactSectionProps) {
               <ExternalLink className="h-4 w-4 text-zinc-500" aria-hidden="true" />
             </a>
           </SpotlightCard>
-        </div>
 
-        <SpotlightCard className="mt-4 p-5">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <SpotlightCard className="p-5">
             <div className="flex items-center gap-3">
               <MapPin className="h-5 w-5 text-zinc-400" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Base Location &amp; Timezone
+                  Location ({PROFILE.timezoneLabel})
                 </p>
-                <p className="text-sm font-medium text-zinc-200">
-                  Centurion / Pretoria, South Africa ({PROFILE.timezoneLabel})
-                </p>
+                <p className="text-sm font-medium text-zinc-200">Centurion / Pretoria, ZA</p>
               </div>
             </div>
-            <span className="font-mono text-xs text-[#00FF9D]">
-              EU / UK &amp; US Eastern overlap available
-            </span>
-          </div>
-        </SpotlightCard>
+          </SpotlightCard>
+        </div>
       </div>
     </section>
   );

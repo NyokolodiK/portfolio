@@ -21,8 +21,10 @@ export const PROFILE: Profile = {
   email: 'knyokolodi@gmail.com',
   phoneDisplay: '+27 72 382 8823',
   whatsappNumber: '27723828823',
-  githubHandle: '@KagisoNyokolodi',
-  githubUrl: 'https://github.com/KagisoNyokolodi',
+  githubHandle: '@NyokolodiK',
+  githubUrl: 'https://github.com/NyokolodiK',
+  linkedinHandle: 'in/kagiso-nyokolodi',
+  linkedinUrl: 'https://www.linkedin.com/in/kagiso-nyokolodi',
   resumeUrl: 'https://drive.google.com/file/d/15AO2Kp8wzoYP3Vex8s3O9P3mdzRuumhv/view?usp=sharing',
   metrics: [
     { value: '13+', label: 'Years Engineering' },

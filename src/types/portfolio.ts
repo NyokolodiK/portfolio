@@ -21,6 +21,8 @@ export interface Profile {
   whatsappNumber: string;
   githubHandle: string;
   githubUrl: string;
+  linkedinHandle: string;
+  linkedinUrl: string;
   resumeUrl: string;
   metrics: ProfileMetric[];
 }
