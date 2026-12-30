@@ -30,10 +30,25 @@ export function AboutBentoSection({ onCopyEmail }: AboutBentoSectionProps) {
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <SpotlightCard className="p-6 sm:p-8 lg:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[#00F0FF]">
-              Principal Software Engineer &amp; AI Engineer · Frontend Focused
-            </p>
-            <h3 className="mt-3 font-display text-2xl font-semibold leading-snug text-zinc-100 sm:text-3xl">
+            <div className="flex items-center gap-4">
+              <img
+                src="/images/kagiso-nyokolodi.jpg"
+                alt="Kagiso Matthews Nyokolodi"
+                width={64}
+                height={64}
+                loading="lazy"
+                className="h-14 w-14 shrink-0 rounded-2xl border border-[#00F0FF]/35 object-cover object-top shadow-[0_0_20px_rgba(0,240,255,0.12)] sm:h-16 sm:w-16"
+              />
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-[#00F0FF]">
+                  Principal Software Engineer &amp; AI Engineer · Frontend Focused
+                </p>
+                <p className="mt-1 font-display text-base font-semibold text-zinc-200">
+                  {PROFILE.name}
+                </p>
+              </div>
+            </div>
+            <h3 className="mt-5 font-display text-2xl font-semibold leading-snug text-zinc-100 sm:text-3xl">
               Building resilient interfaces and practical AI systems that hold up in production.
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
