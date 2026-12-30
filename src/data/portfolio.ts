@@ -5,7 +5,6 @@ import type {
   ExperienceItem,
   NavItem,
   Profile,
-  ProjectType,
   VentureItem,
 } from '../types/portfolio';
 
@@ -412,11 +411,4 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'ventures', label: 'Ventures' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
-];
-
-export const PROJECT_TYPES: ProjectType[] = [
-  'Principal Frontend Role',
-  'AI Engineering Role',
-  'Advisory / Consulting',
-  'Product Collaboration',
 ];

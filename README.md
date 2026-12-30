@@ -10,7 +10,7 @@ Principal Software Engineer & AI Engineer (Frontend Focused) portfolio built wit
 - **Experience Timeline**: Filterable career history (`Leadership & AI`, `Full-Stack`, `Cloud & Early Career`).
 - **Ventures & Credentials**: Independent AI/SaaS builds, education, and filterable DataCamp & LinkedIn Learning certifications.
 - **Command Palette (`⌘K` / `Ctrl+K`)**: Native `<dialog>` modal with `closedby="any"` light-dismiss, keyboard arrow navigation, and quick actions.
-- **Accessible Contact Form**: Validated inquiry form with blur/submit validation, `aria-invalid` / `aria-describedby` wiring, and focus management.
+- **Direct Contact Channels**: One-click email copy, direct WhatsApp link, GitHub, and Google Drive Resume access.
 
 ## Scripts
 

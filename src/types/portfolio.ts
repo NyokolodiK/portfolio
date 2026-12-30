@@ -97,27 +97,3 @@ export interface NavItem {
   id: string;
   label: string;
 }
-
-export type ProjectType =
-  | 'Principal Frontend Role'
-  | 'AI Engineering Role'
-  | 'Advisory / Consulting'
-  | 'Product Collaboration';
-
-export interface ContactPayload {
-  name: string;
-  email: string;
-  projectType: ProjectType;
-  message: string;
-}
-
-export interface ContactResponse {
-  ok: boolean;
-  refId: string;
-  message: string;
-  whatsappUrl?: string;
-}
-
-export interface ContactService {
-  submit(payload: ContactPayload): Promise<ContactResponse>;
-}

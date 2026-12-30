@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CASE_STUDIES, NAV_ITEMS, PROFILE } from './data/portfolio';
-import { createContactServiceAdapter } from './lib/utils';
 import { useActiveSection } from './hooks/useActiveSection';
 import { useCaseStudyView } from './hooks/useCaseStudyView';
 import { useCommandPalette } from './hooks/useCommandPalette';
@@ -22,7 +21,6 @@ import { ContactSection } from './components/sections/ContactSection';
 const DEFAULT_TITLE = `${PROFILE.name} — Principal Frontend & AI Systems Engineer`;
 
 export default function App() {
-  const contactService = useMemo(() => createContactServiceAdapter(), []);
   const scrollProgress = useScrollProgress();
   const palette = useCommandPalette();
   const caseStudy = useCaseStudyView(CASE_STUDIES);
@@ -104,11 +102,7 @@ export default function App() {
           <ExperienceSection />
           <VenturesSection />
           <CredentialsSection />
-          <ContactSection
-            contactService={contactService}
-            onCopyEmail={handleCopyEmail}
-            onNotify={notify}
-          />
+          <ContactSection onCopyEmail={handleCopyEmail} />
         </main>
       )}
 
