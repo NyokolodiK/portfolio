@@ -19,8 +19,6 @@ export interface Profile {
   email: string;
   phoneDisplay: string;
   whatsappNumber: string;
-  website: string;
-  websiteUrl: string;
   githubHandle: string;
   githubUrl: string;
   resumeUrl: string;

@@ -1,4 +1,4 @@
-import { CheckCircle2, Copy, ExternalLink, Github, Globe, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { CheckCircle2, Copy, ExternalLink, Github, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { PROFILE, PROJECT_TYPES } from '../../data/portfolio';
 import { useContactForm } from '../../hooks/useContactForm';
 import type { ContactService } from '../../types/portfolio';
@@ -65,18 +65,18 @@ export function ContactSection({
 
             <SpotlightCard className="p-5">
               <a
-                href={PROFILE.websiteUrl}
+                href={`https://wa.me/${PROFILE.whatsappNumber}`}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <Globe className="h-5 w-5 text-[#00FF9D]" aria-hidden="true" />
+                  <MessageCircle className="h-5 w-5 text-[#00FF9D]" aria-hidden="true" />
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                      Portfolio Domain
+                      WhatsApp
                     </p>
-                    <p className="text-sm font-medium text-zinc-100">{PROFILE.website}</p>
+                    <p className="text-sm font-medium text-zinc-100">{PROFILE.phoneDisplay}</p>
                   </div>
                 </div>
                 <ExternalLink className="h-4 w-4 text-zinc-500" aria-hidden="true" />

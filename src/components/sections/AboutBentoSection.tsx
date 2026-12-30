@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Clock, Copy, FileText, Github, Globe } from 'lucide-react';
+import { Clock, Copy, FileText, Github } from 'lucide-react';
 import { PROFILE, TECH_STACK_TABS } from '../../data/portfolio';
 import { useLiveSastClock } from '../../hooks/useLiveSastClock';
 import { SpotlightCard } from '../ui/SpotlightCard';
@@ -132,7 +132,7 @@ export function AboutBentoSection({ onCopyEmail }: AboutBentoSectionProps) {
                 <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
@@ -141,15 +141,6 @@ export function AboutBentoSection({ onCopyEmail }: AboutBentoSectionProps) {
                 >
                   <Github className="h-3.5 w-3.5" aria-hidden="true" />
                   GitHub
-                </a>
-                <a
-                  href={PROFILE.websiteUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-zinc-300 hover:border-white/25 hover:text-white"
-                >
-                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                  Website
                 </a>
                 <a
                   href={PROFILE.resumeUrl}

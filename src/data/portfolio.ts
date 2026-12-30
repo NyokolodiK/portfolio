@@ -22,8 +22,6 @@ export const PROFILE: Profile = {
   email: 'knyokolodi@gmail.com',
   phoneDisplay: '+27 72 382 8823',
   whatsappNumber: '27723828823',
-  website: 'kagiso-nyokolodi.dev',
-  websiteUrl: 'https://kagiso-nyokolodi.dev',
   githubHandle: '@KagisoNyokolodi',
   githubUrl: 'https://github.com/KagisoNyokolodi',
   resumeUrl: 'https://drive.google.com/file/d/15AO2Kp8wzoYP3Vex8s3O9P3mdzRuumhv/view?usp=sharing',
