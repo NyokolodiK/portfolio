@@ -28,3 +28,7 @@ if (typeof window !== 'undefined' && !('IntersectionObserver' in window)) {
     value: MockIntersectionObserver,
   });
 }
+
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = vi.fn(() => null);
+}
