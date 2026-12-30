@@ -95,7 +95,7 @@ export function Navbar({
             aria-label="Open command palette"
           >
             <Command className="h-3.5 w-3.5 text-[#00F0FF]" aria-hidden="true" />
-            <span className="hidden sm:inline">⌘K</span>
+            <span className="hidden sm:inline">K</span>
           </button>
 
           <button

@@ -83,7 +83,7 @@ export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSection
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-[#00F0FF]/35 hover:text-zinc-200"
               >
                 <Command className="h-3 w-3 text-[#00F0FF]" aria-hidden="true" />
-                Press ⌘K to navigate
+                Press K to navigate
               </button>
             </div>
           </div>
