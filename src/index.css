@@ -18,6 +18,11 @@
       scroll-behavior: auto;
     }
   }
+
+  :where(a:any-link, button, input, textarea, summary):focus-visible {
+    outline: 2px solid #00f0ff;
+    outline-offset: 2px;
+  }
 }
 
 /* Visually hidden utility that reveals on focus (for skip links) */
