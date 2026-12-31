@@ -51,16 +51,31 @@ export function VenturesSection() {
                   ))}
                 </div>
 
-                {venture.url && (
-                  <a
-                    href={venture.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-[#00F0FF] hover:underline"
-                  >
-                    {venture.linkLabel ?? 'Visit Live Site'}
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                {(venture.url || venture.repoUrl) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    {venture.url && (
+                      <a
+                        href={venture.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#00F0FF] hover:underline"
+                      >
+                        {venture.linkLabel ?? 'Visit Live Site'}
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {venture.repoUrl && (
+                      <a
+                        href={venture.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300 transition-colors hover:text-[#00FF9D] hover:underline"
+                      >
+                        View on GitHub
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             </SpotlightCard>

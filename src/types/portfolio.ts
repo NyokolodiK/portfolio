@@ -55,6 +55,8 @@ export interface CaseStudy {
   architecture: string[];
   reliabilityNotes: string;
   impact: string[];
+  liveUrl?: string;
+  repoUrl?: string;
 }
 
 export type ExperienceCategory = 'Leadership & AI' | 'Full-Stack' | 'Cloud & Early Career';
@@ -76,6 +78,7 @@ export interface VentureItem {
   urlLabel: string;
   url: string | null;
   linkLabel?: string;
+  repoUrl?: string;
   status: string;
   description: string;
   tags: string[];
