@@ -46,6 +46,14 @@ export default function App() {
     notify(`Copied ${PROFILE.email}`);
   }, [notify]);
 
+  const handleCopyCaseStudyLink = useCallback(() => {
+    const url = window.location.href;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    notify('Copied case study link');
+  }, [notify]);
+
   const handleNavigate = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -85,6 +93,7 @@ export default function App() {
             onPrev={caseStudy.goPrev}
             onNext={caseStudy.goNext}
             onNavigateContact={handleOpenContactFromStudy}
+            onCopyLink={handleCopyCaseStudyLink}
           />
         </main>
       ) : (

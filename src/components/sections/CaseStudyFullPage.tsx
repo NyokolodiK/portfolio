@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Link2,
   ShieldCheck,
 } from 'lucide-react';
 import type { CaseStudy } from '../../types/portfolio';
@@ -18,6 +19,7 @@ interface CaseStudyFullPageProps {
   onPrev: () => void;
   onNext: () => void;
   onNavigateContact: () => void;
+  onCopyLink: () => void;
 }
 
 export function CaseStudyFullPage({
@@ -26,6 +28,7 @@ export function CaseStudyFullPage({
   onPrev,
   onNext,
   onNavigateContact,
+  onCopyLink,
 }: CaseStudyFullPageProps) {
   return (
     <article className="relative z-10 min-h-screen pb-24">
@@ -41,6 +44,15 @@ export function CaseStudyFullPage({
           </button>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onCopyLink}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#080B14] px-2.5 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-[#00FF9D]/40 hover:text-[#00FF9D]"
+              aria-label="Copy case study link"
+            >
+              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Copy Link</span>
+            </button>
             <button
               type="button"
               onClick={onPrev}
