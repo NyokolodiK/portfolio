@@ -204,6 +204,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Automated end-to-end booking confirmation emails powered by Resend.',
       'Fast, reliable production deployment serving real commercial transfer inquiries.',
     ],
+    liveUrl: 'https://nyokolodi-transit.co.za',
+    repoUrl: 'https://github.com/NyokolodiK/nyokolodi-transit',
   },
 ];
 
@@ -369,8 +371,9 @@ export const VENTURES_DATA: VentureItem[] = [
   {
     id: 'ecommerce-mcp',
     name: 'E-Commerce MCP Server',
-    urlLabel: 'August 2026',
-    url: null,
+    urlLabel: 'github.com/NyokolodiK',
+    url: 'https://github.com/NyokolodiK/ecommerce-mcp',
+    linkLabel: 'View on GitHub',
     status: '57 Tests Passing',
     description:
       'Stateless Model Context Protocol server built with FastMCP, Pydantic v2, httpx, and uv featuring 8 async tools and 57 passing automated tests.',
@@ -381,6 +384,7 @@ export const VENTURES_DATA: VentureItem[] = [
     name: 'Nyokolodi Transit',
     urlLabel: 'nyokolodi-transit.co.za',
     url: 'https://nyokolodi-transit.co.za',
+    repoUrl: 'https://github.com/NyokolodiK/nyokolodi-transit',
     status: 'Production SaaS',
     description:
       'Registered Centurion shuttle & airport transfer business powered by a custom Next.js hybrid pricing engine and automated Resend booking emails.',
