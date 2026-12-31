@@ -75,6 +75,7 @@ export interface VentureItem {
   name: string;
   urlLabel: string;
   url: string | null;
+  linkLabel?: string;
   status: string;
   description: string;
   tags: string[];

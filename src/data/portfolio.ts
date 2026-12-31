@@ -356,6 +356,17 @@ export const VENTURES_DATA: VentureItem[] = [
     tags: ['Generative AI', 'RAG', 'LangGraph', 'MCP', 'Next.js', 'React Native'],
   },
   {
+    id: 'concierge-ai-saas',
+    name: 'SA Hotel & Lodge AI Concierge',
+    urlLabel: 'github.com/NyokolodiK',
+    url: 'https://github.com/NyokolodiK/concierge-ai-saas',
+    linkLabel: 'View on GitHub',
+    status: 'Open-Source AI SaaS',
+    description:
+      'Multi-tenant agentic AI concierge for direct ZAR bookings across Web Widget (Preact Shadow DOM) and WhatsApp—featuring hybrid pgvector + FTS RAG, 5 Pydantic v2 tools, POPIA/injection guardrails, PayFast deposits, and multi-tenant RLS.',
+    tags: ['FastAPI', 'Hybrid RAG', 'pgvector', 'Guardrails', 'Preact Shadow DOM', 'Next.js'],
+  },
+  {
     id: 'ecommerce-mcp',
     name: 'E-Commerce MCP Server',
     urlLabel: 'August 2026',
