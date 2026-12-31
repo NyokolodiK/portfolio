@@ -16,7 +16,7 @@ export function VenturesSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {VENTURES_DATA.map((venture) => (
             <SpotlightCard key={venture.id} className="flex flex-col justify-between p-6">
               <div>
@@ -58,7 +58,7 @@ export function VenturesSection() {
                     rel="noreferrer"
                     className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-[#00F0FF] hover:underline"
                   >
-                    Visit Live Site
+                    {venture.linkLabel ?? 'Visit Live Site'}
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}
