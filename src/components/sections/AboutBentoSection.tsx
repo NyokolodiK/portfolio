@@ -55,7 +55,7 @@ export function AboutBentoSection({ onCopyEmail }: AboutBentoSectionProps) {
               With 13+ years spanning travel platforms, enterprise full-stack delivery (Node.js, Express.js, AWS), and founder-led SaaS, I specialize in React, TypeScript, Next.js, and modern web ecosystems. At Nawiri Group, I lead frontend architecture across core B2B travel and partner platforms—shipping payments-adjacent flows (pricing, invoices, fees, deposits), embeddable Preact/Shadow DOM AI assistants, and large-scale refactoring initiatives backed by automated tests.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              My strength lies at the intersection of crisp UI craft and pragmatic AI integration—connecting clean client architectures to FastAPI, Redis, Elasticsearch, RAG pipelines, and Model Context Protocol (MCP) tool servers without losing focus on user clarity and delivery speed.
+              My strength lies at the intersection of crisp UI craft and pragmatic AI integration—connecting clean client architectures to Ruby on Rails APIs, FastAPI, Elasticsearch, OpenAI Responses &amp; Conversations APIs, RAG pipelines, and Model Context Protocol (MCP) tool servers backed by Promptfoo, Arize Signal, and PostHog observability.
             </p>
           </SpotlightCard>
 

@@ -218,7 +218,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
       'Frontend architecture lead across core B2B travel & partner platforms, Quick Builder 4-step safari workflow, embeddable Preact/Shadow DOM AI Agent Assistant, Moment.js → Day.js migration, PR standards, and technical hiring.',
     highlights: [
       'Lead frontend architecture across core B2B travel and partner ecosystems with a focus on reliability, maintainability, and scalable React/TypeScript conventions.',
-      'Architected the embeddable AI Agent Assistant widget (Preact, @preact/signals, Shadow DOM, Vite) integrated with FastAPI, Redis, OpenAI Responses API, File Search RAG, Rails MCP, and Elasticsearch.',
+      'Architected the embeddable AI Agent Assistant widget (Preact, @preact/signals, Shadow DOM, Vite) integrated with OpenAI Responses & Conversations APIs, OpenAI File Search RAG, hosted Rails MCP, Native Platform MCP (OAuth), Elasticsearch, Promptfoo evals, Arize Signal traces, and PostHog feedback.',
       'Designed and delivered the Quick Builder 4-step safari workflow (Accommodation → Transport → Activities → Review) backed by a Ruby on Rails API, including live availability matrices and payments-adjacent UI flows for pricing, margins, invoices, fees, and deposits.',
       'Executed the Moment.js → Day.js migration eliminating all 50 direct Moment/Moment Timezone ES imports (50 → 0) across 34 core files, retiring date-fns, and backing shared helpers with 72 date utility tests.',
       'Established PR review standards, mentored frontend engineers, and contributed to technical hiring decisions.',
