@@ -1,12 +1,6 @@
-import { useState } from 'react';
-import { ArrowRight, Command, FileText } from 'lucide-react';
+import { ArrowRight, Command, FileText, MapPin } from 'lucide-react';
 import { PROFILE } from '../../data/portfolio';
 import { SpotlightCard } from '../ui/SpotlightCard';
-import {
-  AgentAssistantPreview,
-  QuickBuilderPreview,
-  TransitMapPreview,
-} from '../previews/CaseStudyPreviews';
 
 interface HeroSectionProps {
   onExplore: () => void;
@@ -14,17 +8,7 @@ interface HeroSectionProps {
   onOpenPalette: () => void;
 }
 
-const CONSOLE_TABS = [
-  { id: 'agent', label: 'Agent Assistant' },
-  { id: 'builder', label: 'Quick Builder' },
-  { id: 'transit', label: 'Fleet Pricing' },
-] as const;
-
-type ConsoleTabId = (typeof CONSOLE_TABS)[number]['id'];
-
 export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSectionProps) {
-  const [consoleTab, setConsoleTab] = useState<ConsoleTabId>('agent');
-
   return (
     <section id="hero" className="relative z-10 overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -89,45 +73,66 @@ export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSection
           </div>
 
           <div className="lg:col-span-5">
-            <SpotlightCard className="p-4 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#00FF9D]/70" />
-                </div>
-                <span className="font-mono text-[10px] text-zinc-500">Live Craft Preview</span>
-              </div>
-
+            <div className="relative mx-auto max-w-md lg:max-w-none">
               <div
-                role="tablist"
-                aria-label="Live Craft Preview"
-                className="mb-3 grid grid-cols-3 gap-1 rounded-lg border border-white/[0.06] bg-[#03040A] p-1"
-              >
-                {CONSOLE_TABS.map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={consoleTab === tab.id}
-                    onClick={() => setConsoleTab(tab.id)}
-                    className={`rounded-md px-2 py-1.5 font-mono text-[10px] font-medium transition-colors ${
-                      consoleTab === tab.id
-                        ? 'bg-white/[0.09] text-[#00F0FF]'
-                        : 'text-zinc-500 hover:text-zinc-300'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-[22px] bg-gradient-to-tr from-[#00F0FF]/25 via-transparent to-[#00FF9D]/25 opacity-75 blur-xl"
+              />
+              <SpotlightCard className="group relative p-2.5 shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+                <div className="relative aspect-[4/4.4] max-h-[440px] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#04060E]">
+                  <img
+                    src="/images/kagiso-nyokolodi.jpg"
+                    alt={PROFILE.name}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full scale-[1.14] object-cover object-[50%_28%] brightness-[0.88] contrast-[1.14] saturate-[0.72] transition-transform duration-700 ease-out group-hover:scale-[1.18]"
+                  />
 
-              <div role="tabpanel">
-                {consoleTab === 'agent' && <AgentAssistantPreview />}
-                {consoleTab === 'builder' && <QuickBuilderPreview />}
-                {consoleTab === 'transit' && <TransitMapPreview />}
-              </div>
-            </SpotlightCard>
+                  {/* Subtle cool studio color grade, top fade & edge vignette */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#03040A]/80 via-[#00F0FF]/[0.06] to-[#00FF9D]/[0.09]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#03040A]/80 via-[#03040A]/30 to-transparent"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,transparent_34%,rgba(3,4,10,0.88)_100%)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#03040A] via-[#03040A]/75 to-transparent"
+                  />
+
+                  {/* Top status pill */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-[#03040A]/70 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#00FF9D] shadow-[0_0_8px_#00FF9D]" />
+                      Available · Remote
+                    </span>
+                    <span className="rounded-full border border-[#00F0FF]/30 bg-[#03040A]/70 px-2.5 py-1 font-mono text-[10px] text-[#00F0FF] backdrop-blur-md">
+                      UTC+2
+                    </span>
+                  </div>
+
+                  {/* Bottom identity overlay */}
+                  <div className="absolute inset-x-3 bottom-3 rounded-xl border border-white/[0.1] bg-[#080B14]/80 px-3.5 py-3 backdrop-blur-md">
+                    <p className="font-display text-sm font-semibold tracking-tight text-zinc-50">
+                      {PROFILE.name}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-zinc-400">
+                      <span className="text-[#00FF9D]">EU/UK &amp; US-East Overlap</span>
+                      <span className="inline-flex items-center gap-1 text-zinc-300">
+                        <MapPin className="h-3 w-3 text-[#00F0FF]" aria-hidden="true" />
+                        Centurion, ZA
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </div>
           </div>
         </div>
 
