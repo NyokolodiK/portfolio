@@ -1,19 +1,24 @@
 import { useMemo, useState } from 'react';
-import { Award, GraduationCap } from 'lucide-react';
+import { Award, ChevronDown, ChevronUp, GraduationCap } from 'lucide-react';
 import { CERTIFICATIONS_DATA, EDUCATION_DATA } from '../../data/portfolio';
 import { filterByPredicate } from '../../lib/utils';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
 const PROVIDERS = ['All', 'DataCamp', 'LinkedIn Learning'] as const;
+const INITIAL_VISIBLE_CERTS = 6;
 
 export function CredentialsSection() {
   const [activeProvider, setActiveProvider] = useState<string>('All');
+  const [showAll, setShowAll] = useState(false);
 
   const certs = useMemo(
     () =>
       filterByPredicate(CERTIFICATIONS_DATA, activeProvider, (c, p) => c.provider === p),
     [activeProvider]
   );
+
+  const isCollapsed = activeProvider === 'All' && !showAll && certs.length > INITIAL_VISIBLE_CERTS;
+  const visibleCerts = isCollapsed ? certs.slice(0, INITIAL_VISIBLE_CERTS) : certs;
 
   return (
     <section id="credentials" className="relative z-10 border-t border-white/[0.06] py-20 sm:py-24">
@@ -68,7 +73,7 @@ export function CredentialsSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {certs.map((cert) => (
+          {visibleCerts.map((cert) => (
             <SpotlightCard key={cert.id} className="flex flex-col justify-between p-4">
               <p className="text-sm font-medium leading-snug text-zinc-100">{cert.title}</p>
               <div className="mt-3 flex items-center justify-between font-mono text-[11px]">
@@ -84,6 +89,28 @@ export function CredentialsSection() {
             </SpotlightCard>
           ))}
         </div>
+
+        {activeProvider === 'All' && certs.length > INITIAL_VISIBLE_CERTS && (
+          <div className="mt-6 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#080B14] px-4 py-2 font-mono text-xs text-zinc-300 transition-colors hover:border-[#00FF9D]/45 hover:text-[#00FF9D]"
+            >
+              {showAll ? (
+                <>
+                  Show fewer certifications
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Show all {certs.length} certifications
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
