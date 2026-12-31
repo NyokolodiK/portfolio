@@ -30,7 +30,7 @@ export function HeroSection({ onExplore, onContact, onOpenPalette }: HeroSection
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              13+ years shipping scalable React, TypeScript, Next.js, and Node.js / FastAPI platforms — currently architecting travel booking ecosystems and embeddable AI agents at Nawiri Group.
+              13+ years shipping scalable React, TypeScript, Next.js, Ruby on Rails, and Node.js / FastAPI platforms — currently architecting travel booking ecosystems and embeddable AI agents at Nawiri Group.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Command, Menu, X } from 'lucide-react';
+import { Command, FileText, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/portfolio';
 
 interface NavbarProps {
@@ -88,6 +88,24 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#080B14] px-2.5 py-1.5 font-mono text-xs text-zinc-200 transition-colors hover:border-[#00FF9D]/45 hover:text-[#00FF9D] sm:inline-flex"
+          >
+            <FileText className="h-3.5 w-3.5 text-[#00FF9D]" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => handleNav('contact')}
+            className="hidden items-center rounded-lg bg-gradient-to-r from-[#00F0FF] to-[#00FF9D] px-3 py-1.5 text-xs font-semibold text-[#03040A] transition-opacity hover:opacity-90 lg:inline-flex"
+          >
+            Let&apos;s Talk
+          </button>
+
           <button
             type="button"
             onClick={onOpenPalette}

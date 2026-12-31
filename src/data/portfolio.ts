@@ -16,8 +16,7 @@ export const PROFILE: Profile = {
   focus: 'Frontend Focused · Full-Stack Delivery',
   location: 'Pretoria / Centurion, South Africa',
   timezoneLabel: 'SAST / UTC+2',
-  status:
-    'Open to Remote Principal Frontend, Senior Full-Stack & AI Roles · Gauteng, South Africa (SAST / UTC+2)',
+  status: 'Open to Remote Principal Frontend, Full-Stack & AI Roles',
   email: 'knyokolodi@gmail.com',
   phoneDisplay: '+27 72 382 8823',
   whatsappNumber: '27723828823',
@@ -29,8 +28,8 @@ export const PROFILE: Profile = {
   metrics: [
     { value: '13+', label: 'Years Engineering' },
     { value: '50+', label: 'Projects Delivered' },
-    { value: '10+', label: 'Core Technologies' },
-    { value: '10,000+', label: 'Commits' },
+    { value: 'AI + MCP', label: 'Production Agent Systems' },
+    { value: 'UTC+2', label: 'EU/UK & US-East Overlap' },
   ],
 };
 
