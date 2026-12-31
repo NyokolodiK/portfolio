@@ -9,6 +9,8 @@ import {
 import type { CaseStudy } from '../../types/portfolio';
 import { SpotlightCard } from '../ui/SpotlightCard';
 import { CaseStudyPreview } from '../previews/CaseStudyPreviews';
+import { AgentArchitectureDiagram } from '../previews/AgentArchitectureDiagram';
+import { MigrationArchitectureDiagram } from '../previews/MigrationArchitectureDiagram';
 
 interface CaseStudyFullPageProps {
   study: CaseStudy;
@@ -95,31 +97,37 @@ export function CaseStudyFullPage({
           <p className="mb-6 font-mono text-xs uppercase tracking-widest text-[#00F0FF]">
             System Flow &amp; Architecture Overview
           </p>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-            {study.architectureNodes.map((node, i) => (
-              <div key={node.id} className="relative flex items-center">
-                <div
-                  className={`w-full rounded-xl border p-4 ${
-                    node.color === 'mint'
-                      ? 'border-[#00FF9D]/30 bg-[#00FF9D]/5'
-                      : node.color === 'cyan'
-                      ? 'border-[#00F0FF]/30 bg-[#00F0FF]/5'
-                      : 'border-white/[0.1] bg-white/[0.03]'
-                  }`}
-                >
-                  <p className="font-mono text-[10px] text-zinc-500">0{i + 1}</p>
-                  <p className="mt-1 text-sm font-semibold text-zinc-100">{node.title}</p>
-                  <p className="mt-1 font-mono text-[11px] text-zinc-400">{node.sub}</p>
+          {study.previewType === 'agent' ? (
+            <AgentArchitectureDiagram />
+          ) : study.previewType === 'migration' ? (
+            <MigrationArchitectureDiagram />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+              {study.architectureNodes.map((node, i) => (
+                <div key={node.id} className="relative flex items-center">
+                  <div
+                    className={`w-full rounded-xl border p-4 ${
+                      node.color === 'mint'
+                        ? 'border-[#00FF9D]/30 bg-[#00FF9D]/5'
+                        : node.color === 'cyan'
+                        ? 'border-[#00F0FF]/30 bg-[#00F0FF]/5'
+                        : 'border-white/[0.1] bg-white/[0.03]'
+                    }`}
+                  >
+                    <p className="font-mono text-[10px] text-zinc-500">0{i + 1}</p>
+                    <p className="mt-1 text-sm font-semibold text-zinc-100">{node.title}</p>
+                    <p className="mt-1 font-mono text-[11px] text-zinc-400">{node.sub}</p>
+                  </div>
+                  {i < study.architectureNodes.length - 1 && (
+                    <ArrowRight
+                      className="mx-2 hidden h-4 w-4 shrink-0 text-zinc-600 md:block"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
-                {i < study.architectureNodes.length - 1 && (
-                  <ArrowRight
-                    className="mx-2 hidden h-4 w-4 shrink-0 text-zinc-600 md:block"
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           <div className="mt-8">
             <CaseStudyPreview type={study.previewType} />

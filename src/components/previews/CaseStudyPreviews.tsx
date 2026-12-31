@@ -8,19 +8,19 @@ interface AgentAssistantPreviewProps {
 
 const AGENT_SCENARIOS = [
   {
-    id: 'bazaruto',
-    label: 'Bazaruto',
-    query: 'Suggest a 5-night Bazaruto Island stay for 2 adults with direct transfers.',
+    id: 'island-stays',
+    label: 'Island Stays',
+    query: 'Suggest a 5-night coastal island stay for 2 adults with direct transfers.',
     tools: ['rails_mcp', 'elasticsearch', 'file_search_rag'],
-    title: 'Azura Benguerra · 5 Nights',
+    title: 'Benguerra Island Lodge · 5 Nights',
     status: 'Available',
     detail: 'Includes helicopter transfer from Vilankulo · Grounded via live inventory & RAG policy.',
   },
   {
-    id: 'wakala',
-    label: 'Wakala',
+    id: 'safari-lodge',
+    label: 'Safari Lodge',
     query: 'Check family suite availability & deposit terms for Kruger in July.',
-    tools: ['rails_mcp', 'redis_session', 'promptfoo_eval'],
+    tools: ['rails_mcp', 'conversations_api', 'promptfoo_eval'],
     title: 'Kruger Reserve · 4 Nights',
     status: 'Verified',
     detail: '30% deposit schedule · Conservation fees itemized deterministically.',
@@ -97,23 +97,40 @@ export function AgentAssistantPreview({ compact = false }: AgentAssistantPreview
 }
 
 const BUILDER_STEPS = [
-  { num: '01', label: 'Route', detail: 'JNB → Kruger → Vilankulo (2 Adults)' },
-  { num: '02', label: 'Stays', detail: '3x Nights Kruger Lodge · Live TanStack Query Sync' },
-  { num: '03', label: 'Pricing & Fees', detail: 'Total $2,720 · 30% Deposit ($816)' },
-  { num: '04', label: 'Quote Ready', detail: 'PDF Itinerary + Invoice #NW-2025-841' },
+  { num: '1', label: 'Accommodation' },
+  { num: '2', label: 'Transport' },
+  { num: '3', label: 'Activities' },
+  { num: '4', label: 'Review' },
+];
+
+const MATRIX_DAYS = [
+  { day: 'Wed', date: '17' },
+  { day: 'Thu', date: '18' },
+  { day: 'Fri', date: '19' },
+  { day: 'Sat', date: '20' },
+  { day: 'Sun', date: '21' },
 ];
 
 export function QuickBuilderPreview() {
-  const [activeStep, setActiveStep] = useState(2);
+  const [activeStep, setActiveStep] = useState(0);
+  const [selectedNights, setSelectedNights] = useState<boolean[]>([true, true, true, false, false]);
+
+  const toggleNight = (idx: number) => {
+    setSelectedNights((prev) => prev.map((val, i) => (i === idx ? !val : val)));
+  };
+
+  const activeNightCount = selectedNights.filter(Boolean).length;
+  const sellTotal = 3820 + activeNightCount * 220;
+  const profitPct = (38.4 + activeNightCount * 0.8).toFixed(2);
 
   return (
     <div className="rounded-xl border border-white/[0.08] bg-[#04060E] p-4">
-      <div className="mb-3 flex items-center justify-between border-b border-white/[0.06] pb-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-2">
         <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-300">
-          Quick Builder · Safari Workflow
+          Quick Builder · Multi-Day Matrix
         </span>
         <span className="font-mono text-[10px] text-[#00FF9D]">
-          Step {activeStep + 1} / 4
+          Step {activeStep + 1} / 4 · Mar 2027
         </span>
       </div>
 
@@ -129,7 +146,7 @@ export function QuickBuilderPreview() {
                 e.stopPropagation();
                 setActiveStep(idx);
               }}
-              className={`rounded-lg border p-1.5 text-center transition-colors ${
+              className={`rounded-lg border px-1.5 py-1.5 text-center transition-colors ${
                 isActive
                   ? 'border-[#00F0FF]/50 bg-[#00F0FF]/10 text-[#00F0FF]'
                   : isDone
@@ -137,25 +154,128 @@ export function QuickBuilderPreview() {
                   : 'border-white/[0.06] bg-white/[0.02] text-zinc-500 hover:text-zinc-300'
               }`}
             >
-              <p className="font-mono text-[9px] font-bold">{step.num}</p>
+              <p className="font-mono text-[9px] font-bold">0{step.num}</p>
               <p className="truncate text-[9px]">{step.label}</p>
             </button>
           );
         })}
       </div>
 
-      <div className="space-y-1.5 rounded-lg border border-white/[0.07] bg-[#0B101D] p-2.5 font-mono text-[10px]">
-        <div className="flex justify-between text-zinc-300">
-          <span>3x Nights Kruger Lodge</span>
-          <span>$2,400</span>
+      {activeStep === 0 && (
+        <div className="space-y-2 rounded-lg border border-white/[0.07] bg-[#0B101D] p-2.5 font-mono text-[9px]">
+          <div className="grid grid-cols-[96px_repeat(5,minmax(0,1fr))] items-center gap-1 text-zinc-500">
+            <span className="truncate text-[8px] uppercase tracking-wider text-zinc-400">
+              Accommodation
+            </span>
+            {MATRIX_DAYS.map((d) => (
+              <span key={d.date} className="text-center">
+                {d.day} {d.date}
+              </span>
+            ))}
+          </div>
+
+          {/* Timeline selected span */}
+          <div className="grid grid-cols-[96px_repeat(5,minmax(0,1fr))] items-center gap-1">
+            <span className="truncate text-zinc-300">Savannah Inn</span>
+            <div className="col-span-3 truncate rounded bg-violet-500/35 px-1.5 py-0.5 text-[8px] text-violet-200 ring-1 ring-violet-400/40">
+              2x Garden Rooms
+            </div>
+            <div className="col-span-2 truncate rounded bg-violet-500/25 px-1.5 py-0.5 text-[8px] text-violet-200/90 ring-1 ring-violet-400/30">
+              3x Suites
+            </div>
+          </div>
+
+          {/* Clickable room-night cells */}
+          <div className="grid grid-cols-[96px_repeat(5,minmax(0,1fr))] items-center gap-1">
+            <span className="truncate pl-2 text-zinc-400">Garden Room</span>
+            {selectedNights.map((isSelected, idx) => (
+              <button
+                key={MATRIX_DAYS[idx].date}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleNight(idx);
+                }}
+                aria-label={`Toggle Garden Room for ${MATRIX_DAYS[idx].day} ${MATRIX_DAYS[idx].date}`}
+                className={`rounded border py-0.5 text-center transition-colors ${
+                  isSelected
+                    ? 'border-[#00FF9D]/45 bg-[#00FF9D]/20 text-[#00FF9D]'
+                    : 'border-white/[0.06] bg-white/[0.02] text-zinc-500 hover:border-white/15 hover:text-zinc-300'
+                }`}
+              >
+                $110
+              </button>
+            ))}
+          </div>
+
+          {/* Availability bar row */}
+          <div className="grid grid-cols-[96px_repeat(5,minmax(0,1fr))] items-center gap-1">
+            <span className="truncate text-zinc-400">Highland Camp</span>
+            <div className="col-span-5 h-2.5 rounded bg-gradient-to-r from-[#00FF9D]/45 via-[#00FF9D]/30 to-[#00F0FF]/30 ring-1 ring-[#00FF9D]/25" />
+          </div>
         </div>
-        <div className="flex justify-between text-zinc-400">
-          <span>Conservation Fees &amp; Transfers</span>
-          <span>$320</span>
+      )}
+
+      {activeStep === 1 && (
+        <div className="space-y-1.5 rounded-lg border border-white/[0.07] bg-[#0B101D] p-2.5 font-mono text-[10px]">
+          <div className="flex justify-between text-zinc-200">
+            <span>Airport Hub → Savannah Inn (4x4 Transfer)</span>
+            <span className="text-[#00F0FF]">Included</span>
+          </div>
+          <div className="flex justify-between text-zinc-400">
+            <span>Savannah → Highland Airstrip (Bush Flight)</span>
+            <span>$640</span>
+          </div>
         </div>
-        <div className="flex justify-between border-t border-white/[0.08] pt-1.5 font-semibold text-[#00FF9D]">
-          <span>{BUILDER_STEPS[activeStep].label}</span>
-          <span className="truncate pl-2 text-right">{BUILDER_STEPS[activeStep].detail}</span>
+      )}
+
+      {activeStep === 2 && (
+        <div className="space-y-1.5 rounded-lg border border-white/[0.07] bg-[#0B101D] p-2.5 font-mono text-[10px]">
+          <div className="flex justify-between text-zinc-200">
+            <span>Guided Sunrise Game Drive (2x Guests)</span>
+            <span className="text-[#00FF9D]">Confirmed</span>
+          </div>
+          <div className="flex justify-between text-zinc-400">
+            <span>Conservation Park Entry &amp; Sundowner</span>
+            <span>$320</span>
+          </div>
+        </div>
+      )}
+
+      {activeStep === 3 && (
+        <div className="space-y-1.5 rounded-lg border border-white/[0.07] bg-[#0B101D] p-2.5 font-mono text-[10px]">
+          <div className="flex justify-between text-zinc-200">
+            <span>Itinerary · {activeNightCount} Selected Room-Nights + Transfers</span>
+            <span className="text-[#00FF9D]">Ready</span>
+          </div>
+          <div className="flex justify-between text-zinc-400">
+            <span>30% Deposit Schedule &amp; Client PDF</span>
+            <span>USD {Math.round(sellTotal * 0.3).toLocaleString()}</span>
+          </div>
+        </div>
+      )}
+
+      {/* Availability Key + Live Sell / Profit Footer */}
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-2 font-mono text-[9px]">
+        <div className="flex items-center gap-2 text-zinc-400">
+          <span className="inline-flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00FF9D]" />
+            Full
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00F0FF]" />
+            On Request
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
+            Closed
+          </span>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <span className="text-zinc-300">
+            SELL <strong className="text-zinc-100">USD {sellTotal.toLocaleString()}</strong>
+          </span>
+          <span className="text-[#00FF9D]">PROFIT {profitPct}%</span>
         </div>
       </div>
     </div>
@@ -169,13 +289,13 @@ export function MigrationPreview() {
         <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-300">
           Moment.js → Day.js Telemetry
         </span>
-        <span className="font-mono text-[10px] text-[#00FF9D]">-98% Footprint</span>
+        <span className="font-mono text-[10px] text-[#00FF9D]">-100% Moment ES Imports</span>
       </div>
 
       <div className="space-y-3">
         <div>
           <div className="mb-1 flex justify-between font-mono text-[10px]">
-            <span className="text-zinc-400">Before · Moment.js</span>
+            <span className="text-zinc-400">Before · Moment.js &amp; Moment TZ</span>
             <span className="text-rose-400">50 tracked files</span>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-900">
@@ -185,11 +305,11 @@ export function MigrationPreview() {
 
         <div>
           <div className="mb-1 flex justify-between font-mono text-[10px]">
-            <span className="text-zinc-300">After · Day.js</span>
-            <span className="text-[#00FF9D]">1 remaining file</span>
+            <span className="text-zinc-300">After · Day.js (+ UTC &amp; duration plugins)</span>
+            <span className="text-[#00FF9D]">0 direct Moment imports</span>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-900">
-            <div className="h-full w-[4%] min-w-[8px] rounded-full bg-gradient-to-r from-[#00F0FF] to-[#00FF9D]" />
+            <div className="h-full w-full rounded-full bg-gradient-to-r from-[#00F0FF] to-[#00FF9D]" />
           </div>
         </div>
       </div>

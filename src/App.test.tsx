@@ -26,6 +26,11 @@ describe('App', () => {
     expect(
       screen.getByRole('heading', { name: /ai agent assistant/i })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /ai travel assistant system architecture diagram/i })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Native Platform MCP')).toBeInTheDocument();
+    expect(screen.getAllByText('Arize Signal').length).toBeGreaterThanOrEqual(2);
   });
 
   it('filters certifications by provider', () => {
